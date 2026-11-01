@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijital Okul — smual.app</title>
+<meta name="description" content="Şehit Murat Ustaoğlu Anadolu Lisesi'nin dijital okul portalı: ödevler, duyurular, devamsızlık, kazanımlar ve Bilgi Arenası tek yerde.">
+<meta property="og:title" content="Dijital Okul — smual.app">
+<meta property="og:description" content="Okulun cebinde: öğrenci, öğretmen, veli ve yönetici için tek portal.">
+<meta property="og:image" content="img/ogrenci_ana.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kagit:#fbfcff; --kare:#dfe6f4; --murekkep:#1e1b3a; --soluk:#55536e;
+  --mor:#4b1f7a; --fosforlu:#ffe45c; --kenar:#e5484d; --kalem:#2445c8;
+  --kart:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--murekkep); background:var(--kagit);
+  font:400 1.075rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;
+  background-image:
+    linear-gradient(var(--kare) 1px,transparent 1px),
+    linear-gradient(90deg,var(--kare) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+/* defter kenar çizgisi */
+body::before{content:"";position:fixed;inset:0 auto 0 56px;width:2px;background:var(--kenar);opacity:.55;pointer-events:none;z-index:0}
+a{color:var(--kalem)}
+:focus-visible{outline:3px solid var(--kalem);outline-offset:3px;border-radius:6px}
+.kap{max-width:1120px;margin:0 auto;padding:0 24px 0 88px;position:relative;z-index:1}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;margin:0}
+.fos{background:linear-gradient(transparent 58%,var(--fosforlu) 58% 92%,transparent 92%);padding:0 .08em}
+.el{font-family:Caveat,cursive;font-weight:600;color:var(--kalem);font-size:1.6rem;line-height:1.1}
+
+/* üst şerit */
+.ust{background:var(--mor);color:#fff;position:relative;z-index:2}
+.ust .kap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marka{font:800 1.25rem "Bricolage Grotesque",sans-serif;color:#fff;text-decoration:none}
+.marka b{color:var(--fosforlu)}
+.dugme{display:inline-flex;align-items:center;gap:.5em;font:700 1rem "Atkinson Hyperlegible",sans-serif;
+  text-decoration:none;border-radius:12px;padding:.7em 1.2em;transition:transform .15s}
+.dugme:hover{transform:translateY(-2px)}
+.dugme.sari{background:var(--fosforlu);color:var(--murekkep);box-shadow:0 3px 0 #c9a800}
+.dugme.mor{background:var(--mor);color:#fff;box-shadow:0 4px 0 #2c0f4d;font-size:1.2rem;padding:.85em 1.5em}
+
+/* telefon + bant */
+.tel{position:relative;width:min(280px,72vw);border-radius:30px;background:#16142a;padding:9px;
+  box-shadow:0 18px 40px -18px rgba(30,27,58,.55)}
+.tel img{display:block;width:100%;height:auto;border-radius:22px;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.tel::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;
+  transform:translateX(-50%) rotate(-4deg);background:rgba(255,228,92,.82);
+  box-shadow:0 1px 2px rgba(0,0,0,.12);z-index:2}
+.egik-sol{transform:rotate(-2.5deg)} .egik-sag{transform:rotate(2deg)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:72px 0 56px}
+.okul{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;color:var(--mor)}
+.hero h1{font-size:clamp(3rem,8vw,6rem);font-weight:800;margin:.25em 0 .3em;letter-spacing:-.02em}
+.hero p.giris{font-size:1.25rem;max-width:34em;color:var(--soluk);margin:0 0 1.6em}
+.hero .alt{margin-top:1.1em;color:var(--soluk);font-size:.95rem}
+.hero-tel{position:relative;justify-self:center}
+.hero-tel .el{position:absolute;left:-150px;bottom:90px;width:150px;transform:rotate(-6deg)}
+.hero-tel .el svg{display:block;margin:4px 0 0 70px}
+
+/* bölümler */
+section{padding:56px 0}
+.bas{max-width:40em;margin-bottom:36px}
+.bas h2{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:800;margin-bottom:.35em}
+.bas p{color:var(--soluk);margin:0}
+
+/* roller: defter sekmeleri */
+.sekmeler{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:-2px;position:relative;z-index:2}
+.sekmeler button{font:700 1rem "Atkinson Hyperlegible",sans-serif;border:2px solid var(--murekkep);
+  border-bottom:none;background:#eef0f8;color:var(--murekkep);padding:.6em 1.2em;border-radius:12px 12px 0 0;cursor:pointer}
+.sekmeler button[aria-selected="true"]{background:var(--kart);padding-bottom:calc(.6em + 2px)}
+.sayfa{background:var(--kart);border:2px solid var(--murekkep);border-radius:0 16px 16px 16px;padding:40px;
+  display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.sayfa[hidden]{display:none}
+.sayfa h3{font-size:1.9rem;font-weight:800;margin-bottom:.5em}
+.sayfa ul{list-style:none;padding:0;margin:0}
+.sayfa li{padding:.55em 0 .55em 1.9em;position:relative;border-bottom:1px dashed var(--kare)}
+.sayfa li::before{content:"";position:absolute;left:0;top:.95em;width:14px;height:14px;border:2px solid var(--kalem);border-radius:3px}
+.sayfa li b{font-weight:700}
+
+/* arena şeridi */
+.serit{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;align-items:start}
+.serit figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.serit .tel{width:100%}
+.serit figcaption{margin-top:18px;text-align:center}
+.serit figcaption .el{display:block;font-size:1.7rem}
+.serit figcaption span{color:var(--soluk);font-size:.95rem}
+.serit figure:nth-child(odd) .tel{transform:rotate(-1.8deg)}
+.serit figure:nth-child(even) .tel{transform:rotate(1.6deg);margin-top:28px}
+
+/* gizlilik notu */
+.not{background:#fffbe0;border-left:6px solid var(--fosforlu);padding:28px 32px;border-radius:4px 14px 14px 4px;
+  box-shadow:0 10px 24px -18px rgba(30,27,58,.5);max-width:780px}
+.not h2{font-size:1.7rem;font-weight:800;margin-bottom:.5em}
+.not p{margin:.4em 0}
+
+/* son çağrı */
+.son{text-align:center;padding:80px 0 96px}
+.son h2{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;margin-bottom:.4em}
+.son p{color:var(--soluk);margin:0 0 1.8em}
+footer{border-top:2px solid var(--murekkep);padding:22px 0;font-size:.9rem;color:var(--soluk);background:var(--kagit);position:relative;z-index:1}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero-tel .tel{animation:yapis .7s cubic-bezier(.2,.9,.3,1.3) both .15s}
+  @keyframes yapis{from{opacity:0;transform:translateY(-30px) rotate(6deg)}to{opacity:1;transform:rotate(2deg)}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:900px){
+  .serit{grid-template-columns:repeat(2,1fr)}
+  .serit figure:nth-child(even) .tel{margin-top:0}
+  .sayfa{grid-template-columns:1fr;justify-items:center;padding:28px 22px}
+}
+@media (max-width:760px){
+  body::before{left:22px}
+  .kap{padding:0 16px 0 40px}
+  .ust .kap{padding:0 16px}
+  .hero{grid-template-columns:1fr;padding:48px 0 32px}
+  .hero-tel .el{display:none}
+  .sekmeler button{padding:.5em .8em;font-size:.95rem}
+}
+@media (max-width:460px){.sekmeler{gap:4px}.sekmeler button{padding:.45em .6em;font-size:.88rem}.serit{grid-template-columns:1fr 1fr;gap:16px}.serit figcaption .el{font-size:1.35rem}}
+</style>
+</head>
+<body>
+
+<header class="ust">
+  <div class="kap">
+    <a class="marka" href="#">Dijital<b>Okul</b></a>
+    <a class="dugme sari" href="https://smual.app" rel="noopener">smual.app'e git →</a>
+  </div>
+</header>
+
+<main>
+<div class="kap">
+
+  <section class="hero" aria-labelledby="baslik">
+    <div>
+      <div class="okul">Şehit Murat Ustaoğlu Anadolu Lisesi</div>
+      <h1 id="baslik">Okulun <span class="fos">cebinde.</span></h1>
+      <p class="giris">Ödevler, duyurular, devamsızlık, ders programı ve kazanımlar tek bir yerde. Öğrenci, öğretmen, veli ve yönetici aynı portala kendi gözünden bakar.</p>
+      <a class="dugme mor" href="https://smual.app" rel="noopener">smual.app'i aç</a>
+      <p class="alt">Uygulama mağazası yok, indirme yok. Tarayıcıda açılır, istersen telefonun ana ekranına eklenir.</p>
+    </div>
+    <div class="hero-tel">
+      <div class="tel egik-sag"><img src="img/giris.webp" alt="smual.app giriş ekranı: öğrenci/öğretmen ve veli girişi" width="390" height="844"></div>
+      <div class="el" aria-hidden="true">öğrenci okul numarasıyla girer
+        <svg width="70" height="40" viewBox="0 0 70 40" fill="none" stroke="#2445c8" stroke-width="2.5" stroke-linecap="round"><path d="M2 6c20 2 44 10 60 28"/><path d="M50 32l13 3-2-13"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="roller">
+    <div class="bas">
+      <h2 id="roller">Herkes kendi <span class="fos">sayfasını</span> görür</h2>
+      <p>Giriş yapan kişinin rolüne göre ana ekran değişir. Bir sekme seç.</p>
+    </div>
+
+    <div class="sekmeler" role="tablist" aria-label="Roller">
+      <button role="tab" id="s-ogrenci" aria-controls="p-ogrenci" aria-selected="true">Öğrenci</button>
+      <button role="tab" id="s-ogretmen" aria-controls="p-ogretmen" aria-selected="false" tabindex="-1">Öğretmen</button>
+      <button role="tab" id="s-veli" aria-controls="p-veli" aria-selected="false" tabindex="-1">Veli</button>
+      <button role="tab" id="s-yonetici" aria-controls="p-yonetici" aria-selected="false" tabindex="-1">Yönetici</button>
+    </div>
+
+    <div class="sayfa" role="tabpanel" id="p-ogrenci" aria-labelledby="s-ogrenci">
+      <div class="tel egik-sol"><img src="img/ogrenci_ana.webp" alt="Öğrenci ana ekranı: seviye, Günlük Görev, Hızlı Mod, Sudoku Düellosu ve haftalık XP yarışı" width="390" height="844" loading="lazy"></div>
+      <div>
+        <h3>Öğrenci</h3>
+        <ul>
+          <li><b>Bugün ne yapacağım?</b> Ödevler, okunmamış duyurular ve günün görevleri tek listede.</li>
+          <li><b>Ödevler</b>: klasik ödevler ve çevrim içi testler, teslim tarihleriyle.</li>
+          <li><b>Ders programı ve zil</b>: şu an hangi ders var, bitmesine kaç dakika kaldı.</li>
+          <li><b>Deneme sonuçları</b> ve <b>akademik gelişim</b>: hangi kazanımda güçlü, hangisinde eksik.</li>
+          <li><b>Bilgi Arenası</b>, Soru Maratonu ve Sudoku Düellosu ile oyunlaştırılmış tekrar.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sayfa" role="tabpanel" id="p-ogretmen" aria-labelledby="s-ogretmen" hidden>
+      <div class="tel egik-sol"><img src="img/ogretmen_ana.webp" alt="Öğretmen ana ekranı: sohbet odası ve 'Bugün neler yapayım?' listesi" width="390" height="844" loading="lazy"></div>
+      <div>
+        <h3>Öğretmen</h3>
+        <ul>
+          <li><b>Bugün neler yapayım?</b> Ders ders "kazanım işlendi mi?" hatırlatması ve okunmamış duyurular.</li>
+          <li><b>Ödev ver</b>: klasik ödev ya da soru havuzundan hızlı test; soru bazlı sonuç istatistiği.</li>
+          <li><b>Sınıf gelişimi</b>: kazanım ısı haritası, öğrenci bazında gelişim raporu.</li>
+          <li><b>Sınav takvimi</b>, yıllık planlar ve ders programı.</li>
+          <li>Öğretmenler ve yöneticiler için <b>sohbet odası</b> (mesajlar 30 gün sonra silinir).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sayfa" role="tabpanel" id="p-veli" aria-labelledby="s-veli" hidden>
+      <div class="tel egik-sol"><img src="img/veli_ana.webp" alt="Veli ana ekranı: saat, öğrencinin şu anki dersi ve yapılması gerekenler" width="390" height="844" loading="lazy"></div>
+      <div>
+        <h3>Veli</h3>
+        <ul>
+          <li><b>Şifresiz giriş</b>: cep telefonuna gelen kodla.</li>
+          <li>Çocuğunuz <b>şu an hangi derste</b>, gün içinde neler var.</li>
+          <li><b>Devamsızlık</b>, <b>ödevler</b> ve <b>deneme sonuçları</b>.</li>
+          <li>Okulun <b>duyuruları</b> ve izin/onay formları telefondan.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sayfa" role="tabpanel" id="p-yonetici" aria-labelledby="s-yonetici" hidden>
+      <div class="tel egik-sol"><img src="img/yonetici_ana.webp" alt="Yönetici ana ekranı: okul özeti, yıllık planlar, SMS, analitik" width="390" height="844" loading="lazy"></div>
+      <div>
+        <h3>Yönetici</h3>
+        <ul>
+          <li><b>Duyuru</b> yazma ve <b>kim okudu</b> takibi.</li>
+          <li>Öğrenci ve öğretmen listelerini <b>Excel'den aktarma</b>.</li>
+          <li><b>Veli SMS'i</b>, veli onay istekleri, anonim <b>anketler</b>.</li>
+          <li>Deneme sonuçları, okul geneli gelişim ve <b>kullanım analitiği</b>.</li>
+          <li>Haftalık <b>ödüller</b>: en çok etkinlik, en istikrarlı öğrenci, en katılımcı sınıf.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="arena">
+    <div class="bas">
+      <h2 id="arena">Tekrar etmek <span class="fos">oyun</span> gibi</h2>
+      <p>Sorular okulun kendi soru havuzundan gelir. Puan hızı, gayret XP'si ise soruya gerçekten ayrılan zamanı ödüllendirir; doğru ya da yanlış fark etmez.</p>
+    </div>
+    <div class="serit">
+      <figure>
+        <div class="tel"><img src="img/arena.webp" alt="Bilgi Arenası: seviye, XP ve Günlük Görev" width="390" height="844" loading="lazy"></div>
+        <figcaption><span class="el">Bilgi Arenası</span><span>Her gün 5 soru, XP ve rozet</span></figcaption>
+      </figure>
+      <figure>
+        <div class="tel"><img src="img/maraton.webp" alt="Soru Maratonu: ders seçimi" width="390" height="844" loading="lazy"></div>
+        <figcaption><span class="el">Soru Maratonu</span><span>10 soru, haftalık sıralama</span></figcaption>
+      </figure>
+      <figure>
+        <div class="tel"><img src="img/sudoku.webp" alt="Sudoku Düellosu: arkadaşına meydan oku" width="390" height="844" loading="lazy"></div>
+        <figcaption><span class="el">Sudoku Düellosu</span><span>Sınıf arkadaşına meydan oku</span></figcaption>
+      </figure>
+      <figure>
+        <div class="tel"><img src="img/avatar.webp" alt="Avatar: seviye arttıkça açılan karakterler" width="390" height="844" loading="lazy"></div>
+        <figcaption><span class="el">Avatar</span><span>Seviye atladıkça yeni karakter</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="gizlilik">
+    <div class="not">
+      <h2 id="gizlilik">Veriler okulda kalır</h2>
+      <p>smual.app okulun kendi sunucusunda çalışır. Kişisel bilgileri yalnızca ilgili kişi ve yetkili okul personeli görür. Öğretmenin bir öğrencinin adlı sonuçlarına bakması kayıt altına alınır, sınıflar arası karşılaştırmada yalnızca sınıf toplamı gösterilir.</p>
+      <p>Bu sayfadaki ekran görüntüleri <b>örnek verilerle</b> hazırlanmış bir deneme kopyasından alındı. Gördüğünüz isimler gerçek kişilere ait değildir.</p>
+    </div>
+  </section>
+
+  <section class="son" aria-labelledby="son">
+    <h2 id="son">Hesabın varsa, <span class="fos">hemen gir.</span></h2>
+    <p>Öğrenciler okul numarasıyla, veliler cep telefonuyla girer.</p>
+    <a class="dugme mor" href="https://smual.app" rel="noopener">smual.app'i aç</a>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="kap">Dijital Okul · Şehit Murat Ustaoğlu Anadolu Lisesi · <a href="https://smual.app">smual.app</a></div>
+</footer>
+
+<script>
+const sekmeler=[...document.querySelectorAll('[role=tab]')];
+function sec(s){
+  sekmeler.forEach(t=>{const on=t===s;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+  s.focus();
+}
+sekmeler.forEach((t,i)=>{
+  t.addEventListener('click',()=>sec(t));
+  t.addEventListener('keydown',e=>{
+    const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+    if(d){e.preventDefault();sec(sekmeler[(i+d+sekmeler.length)%sekmeler.length]);}
+  });
+});
+</script>
+</body>
+</html>
